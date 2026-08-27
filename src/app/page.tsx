@@ -1,18 +1,15 @@
 import { CtaBanner } from "@/components/CtaBanner";
+import { AboutIntro } from "@/components/home/AboutIntro";
+import { ClientsAndStack } from "@/components/home/ClientsAndStack";
 import { Hero } from "@/components/home/Hero";
-import {
-  AboutIntro,
-  ClientsAndStack,
-  FloatingOrbs,
-  Newsletter,
-  ProcessStrip,
-  ServicesPreview,
-  StatsBar,
-  TechMarquee,
-  WhoWeHelp,
-  WhyUs,
-  WorkPreview,
-} from "@/components/home/HomeSections";
+import { Newsletter } from "@/components/home/Newsletter";
+import { ProcessStrip } from "@/components/home/ProcessStrip";
+import { ServicesPreview } from "@/components/home/ServicesPreview";
+import { StatsBar } from "@/components/home/StatsBar";
+import { TechMarquee } from "@/components/home/TechMarquee";
+import { WhoWeHelp } from "@/components/home/WhoWeHelp";
+import { WhyUs } from "@/components/home/WhyUs";
+import { WorkPreview } from "@/components/home/WorkPreview";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/content";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
@@ -48,7 +45,6 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[organization, website]} />
-      <FloatingOrbs />
       <Hero />
       <TechMarquee />
       <ServicesPreview />

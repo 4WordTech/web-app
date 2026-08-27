@@ -317,7 +317,7 @@ export const projects = [
       { label: "Team", value: "Small pod" },
       { label: "Handover", value: "Full" },
     ],
-    color: "#C8F542",
+    color: "#0047AB",
   },
   {
     slug: "careloop",
@@ -336,7 +336,7 @@ export const projects = [
       { label: "Typical build", value: "8–10 wks" },
       { label: "Support", value: "Retainer" },
     ],
-    color: "#E4C9A5",
+    color: "#0B1220",
   },
   {
     slug: "stackly",
@@ -355,7 +355,7 @@ export const projects = [
       { label: "Typical build", value: "10–12 wks" },
       { label: "Payments", value: "Live" },
     ],
-    color: "#8AB4FF",
+    color: "#3B82F6",
   },
 ];
 

@@ -58,14 +58,14 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <>
       <JsonLd data={articleSchema} />
-      <article className="pt-32 md:pt-40">
+      <article className="pt-28 md:pt-36">
         <div className="mx-auto max-w-3xl px-5 pb-16 md:px-8">
           <Reveal>
             <Link href="/blog" className="text-sm text-muted hover:text-ink">
               ← Insights
             </Link>
             <div className="mt-6 flex items-center gap-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
                 {post.tag} · {formatDate(post.date)}
               </p>
               <PlaceholderBadge />
@@ -76,7 +76,7 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="mt-5 text-lg text-muted">{post.excerpt}</p>
           </Reveal>
 
-          <div className="prose-invert mt-10 space-y-5 text-[1.05rem] leading-relaxed text-ink/90">
+          <div className="mt-10 space-y-5 text-[1.05rem] leading-relaxed text-ink/90">
             <p>
               This is placeholder body copy. Replace it with the real article —
               or connect a CMS later (Sanity, Notion, MDX).

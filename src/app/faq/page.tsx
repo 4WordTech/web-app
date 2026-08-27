@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/CtaBanner";
 import { JsonLd } from "@/components/JsonLd";
-import { PlaceholderBadge, Reveal } from "@/components/ui";
+import { PageHero, PlaceholderBadge, Reveal } from "@/components/ui";
 import { faqs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,37 +28,29 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqSchema} />
-      <section className="bg-radial-fade pt-32 md:pt-40">
-        <div className="mx-auto max-w-[900px] px-5 pb-12 md:px-8">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-                FAQ
-              </p>
-              <PlaceholderBadge />
-            </div>
-            <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-6xl">
-              Straight answers.
-            </h1>
-          </Reveal>
+      <PageHero
+        eyebrow="FAQ"
+        title="Straight answers."
+        badge={<PlaceholderBadge />}
+      />
 
-          <div className="mt-12 divide-y divide-line border-y border-line">
-            {faqs.map((item, i) => (
-              <Reveal key={item.q} delay={i * 0.04}>
-                <details className="group py-6">
-                  <summary className="cursor-pointer list-none font-display text-xl font-semibold tracking-tight marker:content-none">
-                    <span className="flex items-start justify-between gap-4">
-                      {item.q}
-                      <span className="text-accent transition-transform group-open:rotate-45">
-                        +
-                      </span>
+      <section className="mx-auto max-w-[900px] px-5 pb-20 md:px-8">
+        <div className="divide-y divide-line overflow-hidden rounded-[28px] border border-line bg-white">
+          {faqs.map((item, i) => (
+            <Reveal key={item.q} delay={i * 0.04}>
+              <details className="group px-6 py-6 md:px-8">
+                <summary className="cursor-pointer list-none font-display text-xl font-semibold tracking-tight marker:content-none">
+                  <span className="flex items-start justify-between gap-4">
+                    {item.q}
+                    <span className="text-accent transition-transform group-open:rotate-45">
+                      +
                     </span>
-                  </summary>
-                  <p className="mt-4 max-w-2xl text-muted leading-relaxed">{item.a}</p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
+                  </span>
+                </summary>
+                <p className="mt-4 max-w-2xl leading-relaxed text-muted">{item.a}</p>
+              </details>
+            </Reveal>
+          ))}
         </div>
       </section>
       <CtaBanner title="Still wondering?" />

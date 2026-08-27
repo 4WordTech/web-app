@@ -54,7 +54,7 @@ export function ContactForm() {
           required
           rows={6}
           placeholder="What IT work do you need?"
-          className="w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm outline-none ring-accent/40 placeholder:text-muted focus:ring-2"
+          className="w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm outline-none ring-accent/30 placeholder:text-muted focus:ring-2"
         />
       </div>
       <Button type="submit" className="w-full sm:w-auto" disabled={status === "sending"}>
@@ -73,7 +73,7 @@ export function ContactForm() {
         </p>
       ) : null}
       {status === "error" ? (
-        <p className="text-sm text-red-400">
+        <p className="text-sm text-red-600">
           Something went wrong. Try{" "}
           <a href={`mailto:${site.email}`} className="underline">
             email
@@ -109,7 +109,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
-        className="h-12 w-full rounded-2xl border border-line bg-bg px-4 text-sm outline-none ring-accent/40 placeholder:text-muted focus:ring-2"
+        className="h-12 w-full rounded-2xl border border-line bg-white px-4 text-sm outline-none ring-accent/30 placeholder:text-muted focus:ring-2"
       />
     </div>
   );

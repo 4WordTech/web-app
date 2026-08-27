@@ -33,10 +33,10 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <section className="pt-32 md:pt-40">
+      <section className="pt-28 md:pt-36">
         <div className="mx-auto max-w-[1400px] px-5 md:px-8">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
               {project.category} · {project.year}
             </p>
             <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight md:text-7xl">
@@ -44,7 +44,9 @@ export default async function ProjectPage({ params }: Props) {
             </h1>
             <div className="mt-4 flex items-center gap-3">
               <PlaceholderBadge />
-              <span className="text-sm text-muted">Example engagement — replace with a real client project</span>
+              <span className="text-sm text-muted">
+                Example engagement — replace with a real client project
+              </span>
             </div>
           </Reveal>
 
@@ -52,11 +54,10 @@ export default async function ProjectPage({ params }: Props) {
             <div
               className="relative mt-10 min-h-[280px] overflow-hidden rounded-[28px] border border-line md:min-h-[420px]"
               style={{
-                background: `linear-gradient(145deg, ${project.color}55, #0a0a0a 60%)`,
+                background: `linear-gradient(145deg, ${project.color}, #0B1220 65%)`,
               }}
             >
-              <div className="absolute inset-0 bg-grid opacity-40" />
-              <p className="absolute bottom-8 left-8 text-sm text-muted">
+              <p className="absolute bottom-8 left-8 text-sm text-white/70">
                 Example visual slot — add a real screenshot later
               </p>
             </div>
@@ -64,7 +65,10 @@ export default async function ProjectPage({ params }: Props) {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {project.metrics.map((m) => (
-              <div key={m.label} className="rounded-2xl border border-line bg-surface p-6">
+              <div
+                key={m.label}
+                className="rounded-2xl border border-line bg-surface p-6"
+              >
                 <p className="font-display text-3xl font-semibold">{m.value}</p>
                 <p className="mt-1 text-sm text-muted">{m.label}</p>
               </div>
@@ -79,7 +83,10 @@ export default async function ProjectPage({ params }: Props) {
 
           <div className="mt-12 flex flex-wrap gap-2">
             {project.tech.map((t) => (
-              <span key={t} className="rounded-full border border-line px-4 py-2 text-sm text-muted">
+              <span
+                key={t}
+                className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted"
+              >
                 {t}
               </span>
             ))}
@@ -89,7 +96,10 @@ export default async function ProjectPage({ params }: Props) {
             <Button href="/work" variant="secondary">
               All work
             </Button>
-            <Link href={`/work/${next.slug}`} className="text-sm text-muted hover:text-ink">
+            <Link
+              href={`/work/${next.slug}`}
+              className="text-sm text-muted hover:text-ink"
+            >
               Next: {next.name} →
             </Link>
           </div>
@@ -103,7 +113,9 @@ export default async function ProjectPage({ params }: Props) {
 function Block({ title, body }: { title: string; body: string }) {
   return (
     <div>
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{title}</p>
+      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+        {title}
+      </p>
       <p className="mt-3 leading-relaxed text-muted">{body}</p>
     </div>
   );

@@ -30,7 +30,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, delay, ease }}
+      transition={{ duration: 0.7, delay, ease }}
     >
       {children}
     </motion.div>
@@ -42,23 +42,35 @@ export function SectionHeader({
   title,
   body,
   action,
+  light = false,
 }: {
   eyebrow: string;
   title: ReactNode;
   body?: string;
   action?: ReactNode;
+  light?: boolean;
 }) {
   return (
     <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
       <div className="max-w-3xl">
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-accent">
           {eyebrow}
         </p>
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
+        <h2
+          className={cx(
+            "font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl",
+            light ? "text-white" : "text-ink",
+          )}
+        >
           {title}
         </h2>
         {body ? (
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+          <p
+            className={cx(
+              "mt-4 max-w-xl text-base leading-relaxed md:text-lg",
+              light ? "text-navy-muted" : "text-muted",
+            )}
+          >
             {body}
           </p>
         ) : null}
@@ -68,11 +80,71 @@ export function SectionHeader({
   );
 }
 
+export function PageHero({
+  eyebrow,
+  title,
+  body,
+  badge,
+  dark = false,
+  children,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  body?: string;
+  badge?: ReactNode;
+  dark?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <section
+      className={cx(
+        "pt-28 md:pt-36",
+        dark ? "bg-navy-glow text-white" : "bg-bg",
+      )}
+    >
+      <div className="mx-auto max-w-[1400px] px-5 pb-14 md:px-8 md:pb-20">
+        <Reveal>
+          <div className="flex flex-wrap items-center gap-3">
+            <p
+              className={cx(
+                "text-xs font-medium uppercase tracking-[0.18em]",
+                dark ? "text-blue-300" : "text-accent",
+              )}
+            >
+              {eyebrow}
+            </p>
+            {badge}
+          </div>
+          <h1
+            className={cx(
+              "mt-4 max-w-4xl font-display text-4xl font-semibold tracking-tight md:text-6xl",
+              dark ? "text-white" : "text-ink",
+            )}
+          >
+            {title}
+          </h1>
+          {body ? (
+            <p
+              className={cx(
+                "mt-5 max-w-xl text-base leading-relaxed md:text-lg",
+                dark ? "text-navy-muted" : "text-muted",
+              )}
+            >
+              {body}
+            </p>
+          ) : null}
+          {children}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export function PlaceholderBadge({ className }: { className?: string }) {
   return (
     <span
       className={cx(
-        "inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent",
+        "inline-flex items-center rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-accent",
         className,
       )}
     >
@@ -84,7 +156,7 @@ export function PlaceholderBadge({ className }: { className?: string }) {
 type ButtonProps = {
   href?: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "onDark";
   className?: string;
   type?: "button" | "submit";
   onClick?: () => void;
@@ -108,10 +180,12 @@ export function Button({
 }: ButtonProps) {
   const styles = {
     primary:
-      "bg-accent text-accent-ink hover:bg-[#d6ff62] shadow-[0_0_0_1px_rgba(200,245,66,0.2)]",
+      "bg-accent text-accent-ink hover:bg-[#003d96] shadow-[0_1px_2px_rgba(11,18,32,0.08)]",
     secondary:
-      "border border-ink/15 bg-transparent text-ink hover:border-ink/40 hover:bg-ink/5",
+      "border border-ink/12 bg-white text-ink hover:border-ink/25 hover:bg-surface",
     ghost: "bg-transparent text-ink hover:text-accent px-0",
+    onDark:
+      "border border-white/20 bg-white/5 text-white hover:bg-white/10 hover:border-white/35",
   }[variant];
 
   const cls = cx(
@@ -196,16 +270,16 @@ export function Marquee({
 }) {
   const row = [...items, ...items];
   return (
-    <div className={cx("overflow-hidden border-y border-line", className)}>
-      <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-10 py-4 pr-10">
+    <div className={cx("overflow-hidden border-y border-line bg-surface", className)}>
+      <div className="flex w-max animate-[marquee_32s_linear_infinite] gap-10 py-4 pr-10">
         {row.map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="flex items-center gap-10 font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink/70"
+            className="flex items-center gap-10 font-display text-sm font-semibold uppercase tracking-[0.16em] text-ink/55"
           >
             {item}
             <span className="text-accent" aria-hidden>
-              ✦
+              ◆
             </span>
           </span>
         ))}
@@ -224,7 +298,10 @@ export function Arrow({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 16 16"
-      className={cx("h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5", className)}
+      className={cx(
+        "h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+        className,
+      )}
       fill="none"
       aria-hidden
     >

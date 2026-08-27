@@ -14,8 +14,8 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#050505",
-          color: "#f5f5f0",
+          background: "#0B1220",
+          color: "#FFFFFF",
           padding: "64px 72px",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -26,11 +26,27 @@ export default function Image() {
             alignItems: "center",
             gap: 16,
             fontSize: 28,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "#C8F542",
+            fontWeight: 600,
+            letterSpacing: "-0.02em",
+            color: "#FFFFFF",
           }}
         >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 48,
+              height: 48,
+              borderRadius: 12,
+              background: "#0047AB",
+              color: "#FFFFFF",
+              fontSize: 28,
+              fontWeight: 700,
+            }}
+          >
+            4
+          </div>
           4wordtech
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -45,7 +61,7 @@ export default function Image() {
           >
             IT services that ship.
           </div>
-          <div style={{ fontSize: 28, color: "#a3a39a", maxWidth: 720 }}>
+          <div style={{ fontSize: 28, color: "#94A3B8", maxWidth: 720 }}>
             Websites, apps, cloud, AI, and support — from first brief to live
             product.
           </div>
