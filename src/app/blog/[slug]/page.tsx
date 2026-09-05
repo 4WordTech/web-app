@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBanner } from "@/components/CtaBanner";
+import { HeroGlow } from "@/components/HeroGlow";
 import { JsonLd } from "@/components/JsonLd";
 import { PlaceholderBadge, Reveal } from "@/components/ui";
 import { posts, site } from "@/lib/content";
@@ -53,42 +54,42 @@ export default async function BlogPostPage({ params }: Props) {
       },
     },
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+    image: absoluteUrl("/opengraph-image"),
+    articleSection: post.tag,
+    inLanguage: "en",
   };
 
   return (
     <>
       <JsonLd data={articleSchema} />
-      <article className="pt-28 md:pt-36">
-        <div className="mx-auto max-w-3xl px-5 pb-16 md:px-8">
+      <article className="relative overflow-hidden pt-28 md:pt-36">
+        <HeroGlow />
+        <div className="relative mx-auto max-w-3xl px-5 pb-16 md:px-8">
           <Reveal>
-            <Link href="/blog" className="text-sm text-muted hover:text-ink">
+            <Link
+              href="/blog"
+              className="font-sans text-sm font-light tracking-[-0.01em] text-muted hover:text-ink"
+            >
               ← Insights
             </Link>
-            <div className="mt-6 flex items-center gap-3">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+            <div className="mt-8 flex items-center gap-3">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
                 {post.tag} · {formatDate(post.date)}
               </p>
               <PlaceholderBadge />
             </div>
-            <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+            <h1 className="mt-5 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-light leading-[1.05] tracking-[-0.045em]">
               {post.title}
             </h1>
-            <p className="mt-5 text-lg text-muted">{post.excerpt}</p>
+            <p className="mt-6 font-sans text-lg font-light leading-relaxed tracking-[-0.01em] text-muted md:leading-8">
+              {post.excerpt}
+            </p>
           </Reveal>
 
-          <div className="mt-10 space-y-5 text-[1.05rem] leading-relaxed text-ink/90">
-            <p>
-              This is placeholder body copy. Replace it with the real article —
-              or connect a CMS later (Sanity, Notion, MDX).
-            </p>
-            <p>
-              Until then, this page exists so the Insights section has somewhere
-              to land, and so search engines have a URL to index.
-            </p>
-            <p>
-              Suggested structure: hook → a mistake clients make when buying IT
-              work → how 4wordtech approaches it → a short example → a CTA.
-            </p>
+          <div className="mt-12 space-y-5 font-sans text-[1.05rem] font-light leading-relaxed tracking-[-0.01em] text-ink/90">
+            {post.body.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
           </div>
         </div>
       </article>

@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --surface: #f1f5f9;
+  --bg: #f7f8fa;
+  --surface: #eef1f6;
   --elevated: #ffffff;
   --ink: #0b1220;
-  --muted: #667085;
+  --muted: #5b6578;
   --line: #e2e8f0;
-  --accent: #0047ab;
+  --accent: #204c99;
+  --accent-hover: #1a3f80;
   --accent-ink: #ffffff;
-  --navy: #0b1220;
+  --accent-soft: #8fb4f0;
+  --navy: #030c1a;
   --navy-muted: #94a3b8;
 }
 
@@ -21,11 +23,13 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-navy: var(--navy);
   --color-navy-muted: var(--navy-muted);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), sans-serif;
+  --font-display: var(--font-geist), var(--font-inter), sans-serif;
 }
 
 * {
@@ -56,9 +60,17 @@ a {
 
 .bg-navy-glow {
   background:
-    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(0, 71, 171, 0.35), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(0, 71, 171, 0.18), transparent 50%),
-    #0b1220;
+    radial-gradient(
+      ellipse 80% 60% at 15% 20%,
+      color-mix(in srgb, var(--accent) 35%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 90% 10%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 50%
+    ),
+    var(--navy);
 }
 
 @media (prefers-reduced-motion: reduce) {

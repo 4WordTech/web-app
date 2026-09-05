@@ -13,8 +13,6 @@ export const site = {
   socials: {
     linkedin: "https://linkedin.com/company/4wordtech", // PLACEHOLDER
     twitter: "https://x.com/4wordtech", // PLACEHOLDER
-    github: "https://github.com/4wordtech", // PLACEHOLDER
-    instagram: "https://instagram.com/4wordtech", // PLACEHOLDER
   },
 };
 
@@ -248,19 +246,19 @@ export const services = [
 export const whyUs = [
   {
     title: "Client-first",
-    body: "We are a startup ourselves. You work with the people building — not a ticket queue or a sales layer.",
+    body: "We are a startup ourselves. You work with the people building — not a ticket queue, an account manager, or a sales layer between you and the work.",
   },
   {
     title: "Fast delivery",
-    body: "Tight loops. Weekly demos. You see progress, not a big reveal after three silent months.",
+    body: "Tight loops and weekly demos. You see a working product in days, not a big reveal after three silent months of ‘we’re still on it.’",
   },
   {
     title: "Scalable architecture",
-    body: "Launch now, grow later — without throwing the first version in the bin the day you get traction.",
+    body: "Launch now, grow later. We build so the first version can take traffic and new features — without throwing it in the bin the day you get traction.",
   },
   {
     title: "End-to-end IT",
-    body: "Design, build, ship, support. One studio for your IT work. No finger-pointing between five vendors.",
+    body: "Design, build, ship, and stay on. One studio for the full stack of your IT work, so nothing falls between five vendors pointing at each other.",
   },
 ];
 
@@ -270,7 +268,7 @@ export const processSteps = [
     title: "Discovery",
     short: "We learn the real problem, the constraints, and what ‘done’ looks like.",
     detail:
-      "Kickoff, stakeholder interviews, audit of what exists, and a sharp written brief. You leave this phase with scope, timeline, and a yes/no on feasibility — not a vague deck.",
+      "We start with the people who will actually use the product — kickoff, stakeholder interviews, and an audit of what already exists. From that we write a sharp brief: the real problem, the constraints, and a clear picture of done. You leave this phase with scope, timeline, and a yes/no on feasibility — not a vague deck.",
     duration: "1–2 weeks", // PLACEHOLDER
   },
   {
@@ -278,7 +276,7 @@ export const processSteps = [
     title: "Build",
     short: "We design and ship in weekly increments you can click.",
     detail:
-      "Design + engineering in one loop. Weekly demos, a shared board, and production-quality code from day one. No ‘we’ll clean it up later.’",
+      "Design and engineering run in one loop, not a handoff. We ship in weekly increments you can click — a shared board, production-quality code from day one, and no ‘we’ll clean it up later.’ Every week you see a demo. Every week the product is more real.",
     duration: "4–12 weeks", // PLACEHOLDER
   },
   {
@@ -286,7 +284,7 @@ export const processSteps = [
     title: "Launch",
     short: "We get you live: infra, QA, analytics, and a calm go-live.",
     detail:
-      "Staging → production, monitoring, analytics, and a launch checklist. We sit with you on go-live day so surprises have a human attached.",
+      "We get you live: infrastructure, QA, analytics, and a calm go-live. Staging moves to production against a launch checklist, with monitoring in place before the first real user shows up. We sit with you on go-live day so surprises have a human attached.",
     duration: "1 week", // PLACEHOLDER
   },
   {
@@ -294,7 +292,7 @@ export const processSteps = [
     title: "Support",
     short: "We stay. Fix, tune, and grow the product after launch.",
     detail:
-      "Retainer or milestone support: bugs, performance, small features, and an IT partner on call when the next request hits.",
+      "We stay after launch. Bugs, performance, small features, and an IT partner on call when the next request hits — retainer or milestone, whichever fits. The product keeps moving instead of freezing the day it ships.",
     duration: "Ongoing",
   },
 ];
@@ -317,7 +315,7 @@ export const projects = [
       { label: "Team", value: "Small pod" },
       { label: "Handover", value: "Full" },
     ],
-    color: "#0047AB",
+    color: "#204C99",
   },
   {
     slug: "careloop",
@@ -336,7 +334,7 @@ export const projects = [
       { label: "Typical build", value: "8–10 wks" },
       { label: "Support", value: "Retainer" },
     ],
-    color: "#0B1220",
+    color: "#030C1A",
   },
   {
     slug: "stackly",
@@ -359,53 +357,45 @@ export const projects = [
   },
 ];
 
-export const clientTypes = [
+export const techCategories = [
   {
-    title: "Startups & new products",
-    body: "Need a website, MVP, or first app version — and a small team to get it live.",
+    title: "Single",
+    items: [
+      { name: "HTML", icon: "html" },
+      { name: "CSS", icon: "css" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "Tailwind", icon: "tailwind" },
+      { name: "WordPress", icon: "wordpress" },
+      { name: "Shopify", icon: "shopify" },
+      { name: "Figma", icon: "figma" },
+    ],
   },
   {
-    title: "Small & mid-size businesses",
-    body: "Need to modernize tools, automate ops, or put a proper digital product in front of customers.",
+    title: "Middle",
+    items: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Laravel", icon: "laravel" },
+      { name: "vue", icon: "vue" },
+      { name: "PHP", icon: "php" },
+      { name: "mySQL", icon: "mysql" },
+      { name: "PostgreSQL", icon: "postgres" },
+    ],
   },
   {
-    title: "Teams that need extra IT",
-    body: "Have something running, but need backend, integrations, AI, or a maintenance retainer.",
+    title: "Enterprise",
+    items: [
+      { name: "React.js", icon: "react" },
+      { name: "Node.js", icon: "node" },
+      { name: "Python", icon: "python" },
+      { name: "Angular", icon: "angular" },
+      { name: "Azure", icon: "azure" },
+      { name: "AWS", icon: "aws" },
+      { name: "Docker", icon: "docker" },
+      { name: "React Native", icon: "reactnative" },
+    ],
   },
-];
-
-export const stats = [
-  { value: "7", label: "IT service lines" },
-  { value: "4", label: "Delivery phases" },
-  { value: "Weekly", label: "Client demos" },
-  { value: "1 studio", label: "Design + build + support" },
-];
-
-export const industries = [
-  "SaaS",
-  "E-commerce",
-  "Healthcare",
-  "Internal tools",
-  "Marketplaces",
-  "Professional services",
-  "Education",
-  "Operations",
-];
-
-export const techStack = [
-  "Next.js",
-  "TypeScript",
-  "React Native",
-  "Node.js",
-  "PostgreSQL",
-  "Prisma",
-  "AWS",
-  "GCP",
-  "Stripe",
-  "Razorpay",
-  "OpenAI",
-  "n8n",
-];
+] as const;
 
 export const pricing = [
   {
@@ -464,24 +454,45 @@ export const posts = [
     title: "How to brief an IT services studio (and get what you actually need)",
     excerpt:
       "The one-pager that saves both sides weeks: problem, users, constraints, and what ‘done’ means.",
-    date: "2026-06-12", // PLACEHOLDER
+    date: "2026-06-12",
     tag: "Clients",
+    body: [
+      "A good brief is not a 40-page requirements doc. It is a short, honest picture of the problem so an IT studio can say yes, no, or not yet — without burning a month on discovery theatre.",
+      "Start with the problem in one paragraph. Who hurts today, what they do instead, and what “better” would look like in a week of real use. Skip feature lists until that sentence is clear. Studios that jump straight into screens will ship the wrong thing politely.",
+      "Name the users and the constraints next. Budget band, launch date that actually matters, must-keep systems, and who will own the product after handoff. If legal, payments, or WhatsApp are in play, say so early — those integrations change architecture more than another colour on a button.",
+      "Define done in observable terms: a URL someone can open, a flow a customer can complete, a report a manager trusts on Monday. “Make it modern” is not done. “Ops can create a job, assign it, and close it on mobile” is.",
+      "At 4wordtech we treat that one-pager as the contract for the first two weeks. If we cannot restate your problem, users, constraints, and definition of done, we are not ready to build. If we can, you get a scoped path — not a vague retainer and hope.",
+    ],
   },
   {
     slug: "first-two-weeks",
     title: "What the first two weeks with 4wordtech look like",
     excerpt:
       "Discovery, a written scope, and a yes/no on feasibility — before anyone writes a lot of code.",
-    date: "2026-05-28", // PLACEHOLDER
+    date: "2026-05-28",
     tag: "Process",
+    body: [
+      "The first two weeks exist to remove fog. You should leave them with a written scope, a realistic shape of the build, and a clear yes or no — not a pile of wireframes and a larger invoice.",
+      "Week one is discovery with teeth. We talk to the people who will use the product, map the current workaround, and list what must stay (auth, payments, CRM, WhatsApp, accounting). We write risks in plain language: unclear ownership, missing data, or a deadline that fights the scope.",
+      "Week two turns that into a decision. You get a scoped proposal: what is in v1, what waits, rough timeline, and how we will demo weekly. If the brief is thin or the constraints collide, we say so before writing a lot of code. A hard no early is cheaper than a soft maybe for three months.",
+      "What we do not do in those two weeks: redesign your brand for sport, invent a six-month roadmap nobody asked for, or disappear into “architecture” without a clickable path to launch.",
+      "If we proceed, the next phase is build with weekly demos of the real product. The first two weeks are the gate — so both sides know what shipping actually means.",
+    ],
   },
   {
     slug: "ai-that-pays-for-itself",
     title: "AI that pays for itself (and AI that doesn’t)",
     excerpt:
       "A simple test for client projects: would you still want this if the model got 20% worse tomorrow?",
-    date: "2026-04-09", // PLACEHOLDER
+    date: "2026-04-09",
     tag: "AI",
+    body: [
+      "Useful AI on a client project is boring on purpose. It removes a repeatable cost — time, errors, or delay — that you can measure without a keynote. Flashy demos that only work on perfect input usually do not survive contact with real ops.",
+      "Use this test before you fund a build: would you still want the workflow if the model got 20% worse tomorrow? If yes, you have a process with AI as a helper — review queues, draft replies, classify tickets, extract fields with a human in the loop. If no, you were buying magic, not a product.",
+      "AI that tends to pay for itself: summarising long threads for a manager, drafting first-pass support replies, tagging inbound leads, or filling structured forms from messy documents — always with an escape hatch to a person. The model speeds the middle; your team still owns the edges.",
+      "AI that usually does not: “autonomous agents” with no owner, chatbots that replace a broken FAQ, or replacing a core transaction path with a prompt. When the model drifts, those systems fail loudly and expensively.",
+      "At 4wordtech we wire AI into client products only when the happy path is clear, failure is recoverable, and the metric (hours saved, error rate, time-to-reply) is agreed up front. If we cannot name that metric, we recommend shipping the non-AI version first.",
+    ],
   },
 ];
 

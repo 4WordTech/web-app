@@ -7,7 +7,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "FAQ",
-  description: "Common questions about 4wordtech’s IT services.",
+  description:
+    "Answers about 4wordtech’s IT services: who we work with, engagements, existing codebases, and where we’re based.",
   path: "/faq",
 });
 
@@ -34,20 +35,22 @@ export default function FaqPage() {
         badge={<PlaceholderBadge />}
       />
 
-      <section className="mx-auto max-w-[900px] px-5 pb-20 md:px-8">
-        <div className="divide-y divide-line overflow-hidden rounded-[28px] border border-line bg-white">
+      <section className="mx-auto max-w-[1100px] px-5 pb-20 md:px-8">
+        <div className="divide-y divide-ink/15 border-y border-ink/15">
           {faqs.map((item, i) => (
             <Reveal key={item.q} delay={i * 0.04}>
-              <details className="group px-6 py-6 md:px-8">
-                <summary className="cursor-pointer list-none font-display text-xl font-semibold tracking-tight marker:content-none">
+              <details className="group py-7 md:py-8">
+                <summary className="cursor-pointer list-none font-display text-xl font-light tracking-[-0.04em] outline-none marker:content-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 md:text-2xl">
                   <span className="flex items-start justify-between gap-4">
                     {item.q}
-                    <span className="text-accent transition-transform group-open:rotate-45">
+                    <span aria-hidden className="mt-1 text-accent transition-transform group-open:rotate-45">
                       +
                     </span>
                   </span>
                 </summary>
-                <p className="mt-4 max-w-2xl leading-relaxed text-muted">{item.a}</p>
+                <p className="mt-5 max-w-2xl font-sans text-base font-light leading-relaxed tracking-[-0.01em] text-muted md:leading-8">
+                  {item.a}
+                </p>
               </details>
             </Reveal>
           ))}

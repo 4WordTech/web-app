@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContentBlock } from "@/components/ContentBlock";
 import { CtaBanner } from "@/components/CtaBanner";
+import { HeroGlow } from "@/components/HeroGlow";
 import { Button, PlaceholderBadge, Reveal } from "@/components/ui";
 import { projects } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -33,18 +35,19 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <section className="pt-28 md:pt-36">
-        <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+      <section className="relative overflow-hidden pt-28 md:pt-36">
+        <HeroGlow />
+        <div className="relative mx-auto max-w-[1400px] px-5 md:px-8">
           <Reveal>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
               {project.category} · {project.year}
             </p>
-            <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight md:text-7xl">
+            <h1 className="mt-5 font-display text-[clamp(2.5rem,7vw,5.5rem)] font-light leading-[1.02] tracking-[-0.045em]">
               {project.name}
             </h1>
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <PlaceholderBadge />
-              <span className="text-sm text-muted">
+              <span className="font-sans text-sm font-light tracking-[-0.01em] text-muted">
                 Example engagement — replace with a real client project
               </span>
             </div>
@@ -52,53 +55,50 @@ export default async function ProjectPage({ params }: Props) {
 
           <Reveal delay={0.1}>
             <div
-              className="relative mt-10 min-h-[280px] overflow-hidden rounded-[28px] border border-line md:min-h-[420px]"
+              className="relative mt-12 min-h-[280px] overflow-hidden md:min-h-[420px]"
               style={{
-                background: `linear-gradient(145deg, ${project.color}, #0B1220 65%)`,
+                background: `linear-gradient(145deg, ${project.color}, #030C1A 65%)`,
               }}
             >
-              <p className="absolute bottom-8 left-8 text-sm text-white/70">
+              <p className="absolute bottom-8 left-8 font-sans text-sm font-light text-white/70">
                 Example visual slot — add a real screenshot later
               </p>
             </div>
           </Reveal>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {project.metrics.map((m) => (
+          <div className="mt-10 grid gap-0 border-y border-ink/15 sm:grid-cols-3">
+            {project.metrics.map((m, i) => (
               <div
                 key={m.label}
-                className="rounded-2xl border border-line bg-surface p-6"
+                className={`py-8 sm:px-8 ${i > 0 ? "border-t border-ink/15 sm:border-t-0 sm:border-l" : "sm:pl-0"}`}
               >
-                <p className="font-display text-3xl font-semibold">{m.value}</p>
-                <p className="mt-1 text-sm text-muted">{m.label}</p>
+                <p className="font-display text-[clamp(2rem,4vw,3rem)] font-light tracking-[-0.045em]">
+                  {m.value}
+                </p>
+                <p className="mt-2 font-sans text-sm font-light tracking-[-0.01em] text-muted">
+                  {m.label}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
-            <Block title="Problem" body={project.problem} />
-            <Block title="Solution" body={project.solution} />
-            <Block title="Outcome" body={project.outcome} />
+          <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
+            <ContentBlock label="Problem" body={project.problem} muted />
+            <ContentBlock label="Solution" body={project.solution} muted />
+            <ContentBlock label="Outcome" body={project.outcome} muted />
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+          <p className="mt-14 font-sans text-sm font-light tracking-[-0.01em] text-muted">
+            {project.tech.join(" · ")}
+          </p>
 
-          <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line py-8">
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 py-8">
             <Button href="/work" variant="secondary">
               All work
             </Button>
             <Link
               href={`/work/${next.slug}`}
-              className="text-sm text-muted hover:text-ink"
+              className="font-sans text-sm font-light tracking-[-0.01em] text-muted hover:text-ink"
             >
               Next: {next.name} →
             </Link>
@@ -107,16 +107,5 @@ export default async function ProjectPage({ params }: Props) {
       </section>
       <CtaBanner />
     </>
-  );
-}
-
-function Block({ title, body }: { title: string; body: string }) {
-  return (
-    <div>
-      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-        {title}
-      </p>
-      <p className="mt-3 leading-relaxed text-muted">{body}</p>
-    </div>
   );
 }

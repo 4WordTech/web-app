@@ -15,12 +15,16 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Legal"
         title="Terms of use"
-        body="Placeholder copy. Have a lawyer review before launch."
+        body="Draft only — not binding terms. Have a lawyer review before public launch."
         badge={<PlaceholderBadge />}
       />
       <section className="mx-auto max-w-3xl px-5 pb-24 md:px-8">
         <Reveal>
-          <div className="space-y-5 leading-relaxed text-ink/85">
+          <aside className="mb-8 border border-accent/25 bg-accent/5 px-4 py-3 font-sans text-sm font-light leading-relaxed tracking-[-0.01em] text-ink/80">
+            This page is scaffolding for development. Do not treat it as
+            enforceable terms of use until counsel replaces this copy.
+          </aside>
+          <div className="space-y-5 font-sans text-base font-light leading-relaxed tracking-[-0.01em] text-ink/85 md:leading-8">
             <p>
               This website is provided by {site.name} for informational purposes.
               Engagements are governed by a separate statement of work.

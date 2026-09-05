@@ -1,17 +1,12 @@
 import { CtaBanner } from "@/components/CtaBanner";
-import { AboutIntro } from "@/components/home/AboutIntro";
 import { ClientsAndStack } from "@/components/home/ClientsAndStack";
 import { Hero } from "@/components/home/Hero";
-import { Newsletter } from "@/components/home/Newsletter";
 import { ProcessStrip } from "@/components/home/ProcessStrip";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
-import { StatsBar } from "@/components/home/StatsBar";
-import { TechMarquee } from "@/components/home/TechMarquee";
-import { WhoWeHelp } from "@/components/home/WhoWeHelp";
+import { Statement } from "@/components/home/Statement";
 import { WhyUs } from "@/components/home/WhyUs";
-import { WorkPreview } from "@/components/home/WorkPreview";
 import { JsonLd } from "@/components/JsonLd";
-import { site } from "@/lib/content";
+import { processSteps, site } from "@/lib/content";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 export default function Home() {
@@ -42,21 +37,31 @@ export default function Home() {
     publisher: { "@type": "Organization", name: site.name, url: SITE_URL },
   };
 
+  const howTo = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How 4wordtech works",
+    description:
+      "A calm path from brief to live product: discovery, build, launch, and support.",
+    step: processSteps.map((step, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: step.title,
+      text: step.detail,
+      url: absoluteUrl("/process"),
+    })),
+  };
+
   return (
     <>
-      <JsonLd data={[organization, website]} />
+      <JsonLd data={[organization, website, howTo]} />
       <Hero />
-      <TechMarquee />
+      <Statement />
       <ServicesPreview />
       <WhyUs />
-      <StatsBar />
-      <WorkPreview />
       <ProcessStrip />
-      <AboutIntro />
-      <WhoWeHelp />
       <ClientsAndStack />
       <CtaBanner />
-      <Newsletter />
     </>
   );
 }

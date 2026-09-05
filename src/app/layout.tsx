@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Inter } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/lib/content";
@@ -11,10 +11,9 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -69,15 +68,27 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#204C99",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} h-full antialiased`}
+      className={`${inter.variable} ${geist.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg font-sans text-ink">
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        {/* min-h-svh + bg so short pages still fully cover the fixed footer until you scroll */}
+        <main className="relative z-10 min-h-svh flex-1 bg-bg">{children}</main>
+        {/* Transparent gap: last section scrolls up and the fixed full-screen footer is revealed */}
+        <div
+          className="pointer-events-none relative z-10 h-svh w-full"
+          aria-hidden
+        />
         <SiteFooter />
       </body>
     </html>
