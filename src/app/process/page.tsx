@@ -1,85 +1,84 @@
 import type { Metadata } from "next";
-import { CtaBanner } from "@/components/CtaBanner";
-import { PageHero, PlaceholderBadge, Reveal } from "@/components/ui";
+import { Timeline } from "@/components/home/Sections";
+import { JsonLd } from "@/components/JsonLd";
+import { Art, CloseBand, delay, List, PageOpener, Words } from "@/components/ui";
 import { communicationStyle, processSteps } from "@/lib/content";
+import { breadcrumbs } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { cx } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "Process",
   description:
-    "How 4wordtech delivers IT work: discovery, scoped build, launch, and ongoing support — with weekly demos.",
+    "How a 4wordtech project runs: discovery, a scoped build with weekly demos, launch and ongoing support, with what you get at each step.",
   path: "/process",
 });
+
+const tones = ["amber", "iris", "sage", "sky"] as const;
 
 export default function ProcessPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Process"
-        title="A calm path from idea to live product."
-        body="Timelines below are placeholders. Tune them once you know your real delivery cadence."
+      <JsonLd data={breadcrumbs([{ name: "Process", path: "/process" }])} />
+      <PageOpener
+        title="From a brief to a live product."
+        lead="Four phases, one team. You always know what’s being built, what it costs, and what we need from you."
+        art="stage3"
       />
+      <section className="wrap section grid items-center gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+        <div data-rv>
+          <h2 className="t-2">
+            <Words>A typical 12 weeks</Words>
+          </h2>
+          <p style={delay(undefined, 300)} className="f mt-4 max-w-[42ch] text-mute">Yours may be shorter or longer. The order, and the weekly demo, stay the same.</p>
+        </div>
+        <Timeline />
+      </section>
 
-      <section className="mx-auto max-w-[1400px] px-5 pb-16 md:px-8">
-        <ol className="border-t border-ink/15">
-          {processSteps.map((step, i) => (
-            <Reveal key={step.key} delay={i * 0.06}>
-              <li className="grid gap-6 border-b border-ink/15 py-12 md:grid-cols-12 md:gap-10 md:py-16">
-                <div className="md:col-span-4">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-light leading-[1.05] tracking-[-0.045em]">
-                    {step.title}
-                  </h2>
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <span className="font-sans text-sm font-light tracking-[-0.01em] text-muted">
-                      {step.duration}
-                    </span>
-                    <PlaceholderBadge />
+      <section className="tone-sand section">
+        <ol className="wrap grid gap-(--gap)">
+          {processSteps.map((s, i) => (
+            <li key={s.key} id={s.key} data-rv className="f grid bg-white lg:grid-cols-[1fr_1.5fr]">
+              <div className={cx("h-[280px] p-10 lg:h-auto lg:min-h-[480px] lg:p-12", `tone-${tones[i]}`)}>
+                <Art name={s.object} className="lg:max-h-[380px]" />
+              </div>
+              <div className="flex flex-col justify-center p-6 py-10 lg:p-12">
+                <h2 className="t-1" style={delay(undefined, 250)}>
+                  <Words>{s.title}</Words>
+                </h2>
+                <p className="label mt-2 text-mute">{s.duration}</p>
+                <p className="mt-5 max-w-[56ch]">{s.detail}</p>
+                <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                  <div>
+                    <h3 className="t-4 mb-2.5">You get</h3>
+                    <List items={s.deliverables} />
+                  </div>
+                  <div>
+                    <h3 className="t-4 mb-2.5">We need from you</h3>
+                    <p className="border-t py-2.5 text-mute">{s.youDo}</p>
                   </div>
                 </div>
-                <p className="font-sans text-base font-light leading-relaxed tracking-[-0.01em] text-muted md:col-span-8 md:text-lg md:leading-8">
-                  {step.detail}
-                </p>
-              </li>
-            </Reveal>
+              </div>
+            </li>
           ))}
         </ol>
       </section>
 
-      <section className="border-t border-ink/15 bg-white">
-        <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-8 md:py-24">
-          <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-              Communication
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-[clamp(1.85rem,4vw,3.25rem)] font-light leading-[1.08] tracking-[-0.04em]">
-              How we talk while we build.
-            </h2>
-          </Reveal>
-          <div className="mt-14 grid gap-0 border-t border-ink/15 md:grid-cols-3">
-            {communicationStyle.map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.08}>
-                <article
-                  className={`h-full border-b border-ink/15 py-10 md:border-b-0 md:px-8 md:py-12 ${
-                    i > 0 ? "md:border-l" : "md:pl-0"
-                  }`}
-                >
-                  <h3 className="font-display text-2xl font-light tracking-[-0.04em]">
-                    {c.title}
-                  </h3>
-                  <p className="mt-4 font-sans text-base font-light leading-7 tracking-[-0.01em] text-muted">
-                    {c.body}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      <section className="wrap section grid gap-12 lg:grid-cols-12">
+        <h2 data-rv className="t-2 lg:col-span-5">
+          <Words>How we stay in touch</Words>
+        </h2>
+        <dl className="lg:col-span-6 lg:col-start-7">
+          {communicationStyle.map((c) => (
+            <div key={c.title} data-rv className="f grid gap-1 border-t py-6 last:border-b sm:grid-cols-[1fr_1.6fr] sm:gap-8">
+              <dt className="t-3">{c.title}</dt>
+              <dd className="text-mute">{c.body}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <CtaBanner title="Want this process on your IT project?" />
+      <CloseBand title="Discovery starts with one conversation." />
     </>
   );
 }

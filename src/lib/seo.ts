@@ -9,7 +9,7 @@ export function absoluteUrl(path = "/") {
 }
 
 const defaultOgImage = {
-  url: "/opengraph-image",
+  url: "/opengraph-image.png",
   width: 1200,
   height: 630,
   alt: `${site.name} — ${site.tagline}`,

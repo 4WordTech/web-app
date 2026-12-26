@@ -1,169 +1,66 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Arrow } from "@/components/ui";
-import { footerNav, site } from "@/lib/content";
+import { DrawnWordmark } from "@/components/DrawnWordmark";
+import { footerNav, services, site } from "@/lib/content";
 
-const socialLinks = [
-  { href: site.socials.linkedin, label: "Linkedin" },
-  { href: site.socials.twitter, label: "X" },
-];
-
-function HoverLine() {
-  return (
-    <span
-      aria-hidden
-      className="absolute inset-x-0 bottom-0 h-px origin-right scale-x-0 bg-current transition-transform duration-300 ease-out group-hover:origin-left group-hover:scale-x-100"
-    />
-  );
-}
-
-/** Full-viewport fixed footer — sits behind page content and reveals as it scrolls up. */
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    const update = () => {
-      const nearBottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 48;
-      setRevealed(nearBottom);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
   return (
-    <footer
-      inert={!revealed ? true : undefined}
-      className="fixed inset-0 z-0 flex h-svh w-svw flex-col bg-black text-white"
-    >
-      <div className="mx-auto flex h-full w-full max-w-[1400px] flex-col px-5 py-6 md:px-8 md:py-8 lg:py-10">
-        <div className="grid flex-1 grid-cols-1 content-center gap-12 py-8 md:grid-cols-2 md:items-end md:gap-16 lg:py-12">
-          <div className="min-w-0">
-            <p className="text-base font-medium tracking-tight text-white/90 md:text-lg">
-              Let&apos;s talk!
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-3 block max-w-full truncate font-display text-[clamp(1.75rem,5.5vw,3.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white underline decoration-white decoration-1 underline-offset-[0.18em] transition-opacity hover:opacity-70"
-            >
+    <footer className="tone-coal rule flex min-h-[calc(100dvh-var(--header))] flex-col border-t">
+      <div className="wrap flex flex-1 flex-col pt-7 pb-4 sm:pt-14 sm:pb-8 lg:pt-[clamp(2rem,6vh,4rem)]">
+        <div data-rv className="stagger grid gap-5 sm:gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="t-3 max-w-[20ch]">Have something half-built, or not started? Write to us.</p>
+            <a href={`mailto:${site.email}`} className="link mt-3 sm:mt-5 inline-block break-all">
               {site.email}
             </a>
-
-            <div className="mt-10 flex flex-col gap-3 text-sm text-white/55 sm:mt-14 sm:flex-row sm:flex-wrap sm:gap-x-10 sm:gap-y-2 md:mt-16">
-              <p>{site.location}</p>
-              {site.phone ? (
-                <a
-                  href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  className="text-white/55 no-underline transition-colors hover:text-white"
-                >
-                  {site.phone}
-                </a>
-              ) : null}
-            </div>
+            <p className="soft mt-3 sm:mt-8">{site.location}</p>
           </div>
-
-          <div className="flex w-full flex-col items-end gap-8 md:gap-10">
-            <ul className="flex w-full flex-col items-end gap-2 md:gap-3">
-              {socialLinks.map((item) => (
-                <li key={item.href} className="w-full text-right">
-                  <a
-                    href={item.href}
-                    className="group relative inline-block pb-1 font-display text-[clamp(1.5rem,3.5vw,2.5rem)] font-light leading-[1.15] tracking-[-0.03em] text-white no-underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {item.label}
-                    <HoverLine />
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              href="/contact"
-              className="group inline-flex items-center justify-end gap-4 font-display text-[clamp(1.5rem,3.5vw,2.5rem)] font-light leading-none tracking-[-0.03em] text-white no-underline"
-            >
-              <span className="relative inline-block pb-1">
-                Get in Touch
-                <HoverLine />
-              </span>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white transition-colors group-hover:bg-white group-hover:text-black md:h-14 md:w-14">
-                <Arrow className="h-4 w-4 md:h-5 md:w-5" />
-              </span>
-            </Link>
-          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 sm:gap-10 lg:col-span-7">
+            <Column title="Services" links={services.map((s) => ({ href: `/services/${s.slug}`, label: s.title }))} className="col-span-2 sm:col-span-1" split />
+            <Column title="Studio" links={footerNav.studio} />
+            <Column title="More" links={footerNav.more} />
+          </nav>
         </div>
-
-        <nav
-          aria-label="Footer"
-          className="mb-6 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-6 text-sm text-white/55"
-        >
-          <div>
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/35">
-              Explore
-            </p>
-            <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
-              {footerNav.explore.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group relative pb-0.5 text-white/55 no-underline transition-colors hover:text-white"
-                  >
-                    {item.label}
-                    <HoverLine />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/35">
-              Company
-            </p>
-            <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
-              {footerNav.company.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group relative pb-0.5 text-white/55 no-underline transition-colors hover:text-white"
-                  >
-                    {item.label}
-                    <HoverLine />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm text-white/55 md:text-base">
-          <p className="whitespace-nowrap">
-            © {year} {site.name}
-          </p>
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 whitespace-nowrap">
-            {footerNav.legal.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="group relative pb-0.5 text-white/55 no-underline transition-colors hover:text-white"
-              >
-                {l.label}
-                <HoverLine />
-              </Link>
+        {/* Takes whatever height is left, so the footer fills exactly one screen. */}
+        <div data-rv className="relative my-4 min-h-16 flex-1 sm:my-[clamp(1.25rem,4vh,2.5rem)]">
+          <DrawnWordmark className="absolute inset-0 h-full w-full" />
+        </div>
+        <div className="rule soft t-cap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t pt-4 sm:gap-y-3 sm:pt-[clamp(1rem,2.6vh,1.5rem)]">
+          <p>© {new Date().getFullYear()} {site.name}. Projects shown are concepts.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 sm:gap-x-6">
+            {[
+              ...footerNav.legal,
+              { href: site.socials.linkedin, label: "LinkedIn" },
+              { href: site.socials.twitter, label: "X" },
+              { href: site.whatsapp, label: "WhatsApp" },
+            ].map((l) => (
+              <li key={l.href}>
+                {l.href.startsWith("/") ? (
+                  <Link href={l.href} className="inline-block py-1 hover:text-white">{l.label}</Link>
+                ) : (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-white">{l.label}</a>
+                )}
+              </li>
             ))}
-            <span>All rights reserved</span>
-          </p>
+          </ul>
         </div>
       </div>
     </footer>
+  );
+}
+
+function Column({ title, links, className, split }: { title: string; links: { href: string; label: string }[]; className?: string; split?: boolean }) {
+  return (
+    <div className={className}>
+      <h2 className="font-sans font-medium">{title}</h2>
+      <ul className={split ? "mt-2 grid grid-cols-2 gap-x-6 sm:mt-3 sm:block" : "mt-2 sm:mt-3"}>
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="soft inline-block py-1 max-sm:text-[0.94rem] sm:py-[clamp(0.15rem,0.65vh,0.375rem)] transition-colors hover:text-white">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

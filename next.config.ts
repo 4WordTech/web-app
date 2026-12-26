@@ -33,8 +33,16 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
+  images: {
+    qualities: [75, 85],
+    deviceSizes: [480, 750, 1080, 1440, 1800],
+  },
   async headers() {
     return [
+      {
+        source: "/prints/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
       {
         source: "/:path*",
         headers: securityHeaders,

@@ -1,59 +1,54 @@
 import type { Metadata } from "next";
-import { CtaBanner } from "@/components/CtaBanner";
-import { Button, PageHero, PlaceholderBadge, Reveal } from "@/components/ui";
+import { ButtonLink, List, PageOpener, Tile, Words } from "@/components/ui";
 import { careers, site } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Careers",
-  description:
-    "Open roles at 4wordtech — join a small IT studio building client products with high ownership and low politics.",
+  description: "Open roles at 4wordtech, a small remote IT studio where you talk to clients and ship what you design.",
   path: "/careers",
 });
 
 export default function CareersPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Careers"
-        title="Help us deliver IT services to clients."
-        body="Roles below are placeholders. Update titles, or leave the page as a speculative applications inbox."
-        badge={<PlaceholderBadge />}
+      <PageOpener
+        art="integrations"
+        title="Do your best work, and see it used."
+        lead="We’re a small team, so you’ll talk to the client, make the decision, and watch it go live."
       />
-
-      <section className="mx-auto max-w-[1400px] px-5 pb-20 md:px-8">
-        <div className="divide-y divide-ink/15 border-y border-ink/15">
-          {careers.map((role, i) => (
-            <Reveal key={role.title} delay={i * 0.06}>
-              <div className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12">
-                <div>
-                  <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-light tracking-[-0.04em]">
-                    {role.title}
-                  </h2>
-                  <p className="mt-2 font-sans text-sm font-light tracking-[-0.01em] text-muted">
-                    {role.type}
-                  </p>
-                  <p className="mt-4 max-w-xl font-sans text-base font-light leading-relaxed tracking-[-0.01em] text-ink/80">
-                    {role.blurb}
-                  </p>
-                </div>
-                <Button
-                  href={`mailto:${site.email}?subject=${encodeURIComponent(role.title)}`}
-                  variant="secondary"
-                  className="self-start shrink-0"
-                >
-                  Apply
-                </Button>
-              </div>
-            </Reveal>
+      <section className="wrap section">
+        <h2 data-rv className="t-2 mb-8">
+          <Words>Open roles</Words>
+        </h2>
+        <div className="grid gap-(--gap) lg:grid-cols-2">
+          {careers.map((r, i) => (
+            <Tile key={r.title} data-rv className="f" tone={i ? "amber" : "iris"}>
+              <h3 className="t-2 max-w-[16ch]">{r.title}</h3>
+              <p className="soft mt-2">
+                {r.type}. {r.place}.
+              </p>
+              <p className="mt-6 max-w-[50ch]">{r.blurb}</p>
+              <List items={r.points} className="mt-6 mb-9" />
+              <ButtonLink href={`mailto:${site.email}?subject=${encodeURIComponent(r.title)}`} arrow className="mt-auto self-start">
+                Apply by email
+              </ButtonLink>
+            </Tile>
           ))}
         </div>
       </section>
-
-      <CtaBanner
-        title="No role that fits?"
-        body={`Send a note to ${site.email} anyway. We hire people, not job titles.`}
-      />
+      <section className="wrap pb-[clamp(80px,10vw,168px)]">
+        <h2 data-rv className="t-2 max-w-[20ch]">
+          <Words>Nothing that fits?</Words>
+        </h2>
+        <p className="t-lead mt-5 max-w-[52ch] text-mute">
+          Tell us what you’re good at and show us something you made. Write to{" "}
+          <a href={`mailto:${site.email}?subject=Working%20together`} className="link">
+            {site.email}
+          </a>
+          .
+        </p>
+      </section>
     </>
   );
 }

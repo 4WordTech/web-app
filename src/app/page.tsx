@@ -1,13 +1,16 @@
-import { CtaBanner } from "@/components/CtaBanner";
-import { ClientsAndStack } from "@/components/home/ClientsAndStack";
+import type { Metadata } from "next";
+import { BriefBuilder } from "@/components/BriefBuilder";
+import { Demos } from "@/components/demos/Demos";
 import { Hero } from "@/components/home/Hero";
-import { ProcessStrip } from "@/components/home/ProcessStrip";
-import { ServicesPreview } from "@/components/home/ServicesPreview";
-import { Statement } from "@/components/home/Statement";
-import { WhyUs } from "@/components/home/WhyUs";
+import { LeaveAnytime, ProcessGrid, ServicesGrid, StackIndex, Statement, WorkFeature } from "@/components/home/Sections";
 import { JsonLd } from "@/components/JsonLd";
+import { CloseBand } from "@/components/ui";
 import { processSteps, site } from "@/lib/content";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: { absolute: `${site.name}: IT services, websites, apps, cloud and AI` },
+};
 
 export default function Home() {
   const organization = {
@@ -42,7 +45,7 @@ export default function Home() {
     "@type": "HowTo",
     name: "How 4wordtech works",
     description:
-      "A calm path from brief to live product: discovery, build, launch, and support.",
+      "From brief to live product: discovery, build, launch and support.",
     step: processSteps.map((step, i) => ({
       "@type": "HowToStep",
       position: i + 1,
@@ -57,11 +60,14 @@ export default function Home() {
       <JsonLd data={[organization, website, howTo]} />
       <Hero />
       <Statement />
-      <ServicesPreview />
-      <WhyUs />
-      <ProcessStrip />
-      <ClientsAndStack />
-      <CtaBanner />
+      <Demos />
+      <ServicesGrid />
+      <ProcessGrid />
+      <LeaveAnytime />
+      <WorkFeature />
+      <BriefBuilder />
+      <StackIndex />
+      <CloseBand title="Start with the thing that annoys you most." />
     </>
   );
 }

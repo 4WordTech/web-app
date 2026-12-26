@@ -1,62 +1,55 @@
 import type { Metadata } from "next";
-import { CtaBanner } from "@/components/CtaBanner";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero, PlaceholderBadge, Reveal } from "@/components/ui";
-import { faqs } from "@/lib/content";
+import { CloseBand, PageOpener, Words } from "@/components/ui";
+import { faqGroups, faqs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "FAQ",
   description:
-    "Answers about 4wordtech’s IT services: who we work with, engagements, existing codebases, and where we’re based.",
+    "Answers about working with 4wordtech: existing codebases, payments, code ownership, support after launch, and where we’re based.",
   path: "/faq",
 });
 
 export default function FaqPage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
-
   return (
     <>
-      <JsonLd data={faqSchema} />
-      <PageHero
-        eyebrow="FAQ"
-        title="Straight answers."
-        badge={<PlaceholderBadge />}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
       />
-
-      <section className="mx-auto max-w-[1100px] px-5 pb-20 md:px-8">
-        <div className="divide-y divide-ink/15 border-y border-ink/15">
-          {faqs.map((item, i) => (
-            <Reveal key={item.q} delay={i * 0.04}>
-              <details className="group py-7 md:py-8">
-                <summary className="cursor-pointer list-none font-display text-xl font-light tracking-[-0.04em] outline-none marker:content-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 md:text-2xl">
-                  <span className="flex items-start justify-between gap-4">
-                    {item.q}
-                    <span aria-hidden className="mt-1 text-accent transition-transform group-open:rotate-45">
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <p className="mt-5 max-w-2xl font-sans text-base font-light leading-relaxed tracking-[-0.01em] text-muted md:leading-8">
-                  {item.a}
-                </p>
-              </details>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-      <CtaBanner title="Still wondering?" />
+      <PageOpener title="Straight answers." lead="Working together, the build, money and ownership." />
+      <div className="wrap section grid gap-16">
+        {faqGroups.map((g) => (
+          <section key={g.title} className="grid gap-6 lg:grid-cols-12">
+            <h2 data-rv className="t-2 lg:col-span-4 lg:pt-4">
+              <Words>{g.title}</Words>
+            </h2>
+            <div className="lg:col-span-8">
+              {g.items.map((f) => (
+                <details key={f.q} data-rv className="f group border-t last:border-b">
+                  <summary className="t-3 flex list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <svg viewBox="0 0 20 20" className="mt-1.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+                      <path d="M2 10h16" />
+                      <path d="M10 2v16" className="origin-center transition-transform duration-300 group-open:scale-y-0" />
+                    </svg>
+                  </summary>
+                  <p className="max-w-[62ch] pb-7 text-mute">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <CloseBand title="Got a different question?" body="Send it with a few lines about your project, and we’ll answer both." />
     </>
   );
 }

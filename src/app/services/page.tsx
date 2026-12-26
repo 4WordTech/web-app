@@ -1,97 +1,54 @@
 import type { Metadata } from "next";
-import { CtaBanner } from "@/components/CtaBanner";
-import { ContentBlock } from "@/components/ContentBlock";
-import { Button, PageHero, PlaceholderBadge, Reveal } from "@/components/ui";
+import Link from "next/link";
+import { ServiceCards } from "@/components/home/Sections";
+import { JsonLd } from "@/components/JsonLd";
+import { Arrow, CloseBand, PageOpener, Words } from "@/components/ui";
 import { services } from "@/lib/content";
+import { breadcrumbs } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "IT services for clients: product development, backend, AI, design, data, integrations, and support.",
+    "Product development, backend, AI, design, data, integrations and support. Seven IT services from one studio.",
   path: "/services",
 });
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title="IT services for clients — and the outcome you walk away with."
-        body="Each offering is framed as problem → solution → benefits. Tune the copy as you take on real client work."
+      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }])} />
+      <PageOpener
+        title="Everything it takes to ship."
+        lead="Take one service or combine several. The same team covers all seven, so you explain your business once."
+        art="tier3"
       />
 
-      <section className="mx-auto max-w-[1400px] px-5 pb-20 md:px-8">
-        <div className="border-t border-ink/15">
-          {services.map((s, i) => (
-            <Reveal key={s.slug} delay={i * 0.04}>
-              <article
-                id={s.slug}
-                className="scroll-mt-28 grid border-b border-ink/15 py-14 md:grid-cols-12 md:gap-10 md:py-16"
-              >
-                <div className="md:col-span-4">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-                    {s.eyebrow}
-                  </p>
-                  <h2 className="mt-4 font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-light leading-[1.08] tracking-[-0.04em]">
-                    {s.title}
-                  </h2>
-                  <p className="mt-4 font-sans text-base font-light leading-relaxed tracking-[-0.01em] text-muted">
-                    {s.summary}
-                  </p>
-                  <ul className="mt-8 space-y-2.5">
-                    {s.offerings.map((o) => (
-                      <li
-                        key={o}
-                        className="font-sans text-sm font-light tracking-[-0.01em] text-ink/80"
-                      >
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-10 grid gap-10 md:col-span-8 md:mt-0 md:grid-cols-2 md:gap-x-10 md:gap-y-12">
-                  <ContentBlock label="Problem" body={s.problem} />
-                  <ContentBlock label="Our solution" body={s.solution} />
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-                      Key benefits
-                    </p>
-                    <ul className="mt-4 space-y-2.5 font-sans text-sm font-light leading-relaxed tracking-[-0.01em] text-ink/85">
-                      {s.benefits.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-                      Expected outcomes
-                    </p>
-                    <ul className="mt-4 space-y-2.5 font-sans text-sm font-light leading-relaxed tracking-[-0.01em] text-ink/85">
-                      {s.outcomes.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6 md:col-span-12">
-                  <PlaceholderBadge />
-                  <Button href="/contact" variant="secondary">
-                    Get started
-                  </Button>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+      <section className="section tone-sand">
+        <div className="wrap">
+          <ServiceCards as="h2" />
         </div>
       </section>
 
-      <CtaBanner
-        title="Not sure which service you need?"
-        body="Tell us the problem. We’ll recommend the smallest thing that actually moves the needle."
-      />
+      <section className="wrap section" aria-labelledby="symptoms">
+        <h2 data-rv id="symptoms" className="t-2 max-w-[16ch]">
+          <Words>Not sure which one you need?|Start with what hurts.</Words>
+        </h2>
+        <ul className="mt-10">
+          {services.map((s) => (
+            <li key={s.slug} data-rv className="f border-t last:border-b">
+              <Link href={`/services/${s.slug}`} className="grid gap-1 py-5 group/r lg:grid-cols-12 lg:items-baseline lg:gap-10">
+                <span className="t-3 lg:col-span-8">“{s.symptom}”</span>
+                <span className="flex items-center justify-between gap-4 text-mute group-hover/r:text-ink lg:col-span-4">
+                  {s.title} <Arrow />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <CloseBand title="Need a mix? That’s normal." />
     </>
   );
 }

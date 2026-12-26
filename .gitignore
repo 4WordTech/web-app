@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 3D: raw renders are rebuilt from scripts
+/3d/renders/
+__pycache__/

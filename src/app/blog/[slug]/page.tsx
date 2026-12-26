@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaBanner } from "@/components/CtaBanner";
-import { HeroGlow } from "@/components/HeroGlow";
 import { JsonLd } from "@/components/JsonLd";
-import { PlaceholderBadge, Reveal } from "@/components/ui";
-import { posts, site } from "@/lib/content";
+import { PostTile, readingTime } from "@/components/PostTile";
+import { Art, CloseBand, delay, Words } from "@/components/ui";
+import { postObjects, posts, site } from "@/lib/content";
 import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/seo";
+import { breadcrumbs } from "@/lib/schema";
 import { formatDate } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -54,46 +54,58 @@ export default async function BlogPostPage({ params }: Props) {
       },
     },
     mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl("/opengraph-image.png"),
     articleSection: post.tag,
     inLanguage: "en",
   };
 
+  const art = postObjects[post.slug] ?? { object: "stage4", tone: "sand" };
+  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+
   return (
     <>
-      <JsonLd data={articleSchema} />
-      <article className="relative overflow-hidden pt-28 md:pt-36">
-        <HeroGlow />
-        <div className="relative mx-auto max-w-3xl px-5 pb-16 md:px-8">
-          <Reveal>
-            <Link
-              href="/blog"
-              className="font-sans text-sm font-light tracking-[-0.01em] text-muted hover:text-ink"
-            >
-              ← Insights
-            </Link>
-            <div className="mt-8 flex items-center gap-3">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
-                {post.tag} · {formatDate(post.date)}
+      <JsonLd data={[articleSchema, breadcrumbs([{ name: "Insights", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])]} />
+      <article>
+        <header className="border-b pt-(--header)">
+          <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-12 lg:py-16">
+            <div className="lg:col-span-7">
+              <Link href="/blog" className="fade link text-mute">
+                All insights
+              </Link>
+              <h1 className="t-1 mt-8 max-w-[20ch]">
+                <Words>{post.title}</Words>
+              </h1>
+              <p style={delay(0, 450)} className="f label mt-6 text-mute">
+                <time dateTime={post.date}>{formatDate(post.date)}</time>, {readingTime(post.body)} min read
               </p>
-              <PlaceholderBadge />
             </div>
-            <h1 className="mt-5 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-light leading-[1.05] tracking-[-0.045em]">
-              {post.title}
-            </h1>
-            <p className="mt-6 font-sans text-lg font-light leading-relaxed tracking-[-0.01em] text-muted md:leading-8">
-              {post.excerpt}
-            </p>
-          </Reveal>
-
-          <div className="mt-12 space-y-5 font-sans text-[1.05rem] font-light leading-relaxed tracking-[-0.01em] text-ink/90">
-            {post.body.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+            <div style={delay(0, 200)} className="f h-[260px] lg:col-span-5 lg:h-[340px]">
+              <Art name={art.object} />
+            </div>
+          </div>
+        </header>
+        <div className="wrap section grid gap-10 lg:grid-cols-12">
+          <p data-rv className="f t-3 lg:col-span-4 lg:pr-6">{post.excerpt}</p>
+          <div data-rv className="f prose max-w-[66ch] text-[1.1rem] leading-[1.75] lg:col-span-7 lg:col-start-6">
+            {post.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </div>
       </article>
-      <CtaBanner title="Want this thinking on your IT project?" />
+      <section className="tone-sand section" aria-labelledby="more">
+        <div className="wrap">
+          <h2 data-rv id="more" className="t-2 mb-8">
+            <Words>Keep reading</Words>
+          </h2>
+          <div className="grid gap-(--gap) lg:grid-cols-2">
+            {more.map((p) => (
+              <PostTile key={p.slug} post={p} as="h3" />
+            ))}
+          </div>
+        </div>
+      </section>
+      <CloseBand title="Want this thinking on your project?" />
     </>
   );
 }
