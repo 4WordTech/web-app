@@ -1,73 +1,93 @@
 # Code review report template
 
-Copy this structure into the final response.
+Write to `Report/code-review.md`, replacing any previous version. Create `Report/` if needed. This is the only file the review produces.
 
-```markdown
-# Code review report
+- Keep the section order. If a section has nothing, write "None found." and keep the heading.
+- Number findings `CR-1`, `CR-2` and so on. A finding still open from the last report keeps its ID; never reuse the ID of a fixed one.
+- Severity labels: `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`. Confidence labels: `Confirmed`, `Likely`.
+- Replace every `<…>`.
 
-**Scope:** [repo / paths reviewed]
-**Stack:** [e.g. Next.js App Router, TypeScript]
-**Date:** [ISO date]
+````markdown
+# Code review: <project>
 
-## Summary
-- CRITICAL: N | HIGH: N | MEDIUM: N | LOW: N
-- Structure health: [Good / Needs work / Poor] — one sentence
-- Dead/duplication: one sentence
+| | |
+|---|---|
+| **Date** | <YYYY-MM-DD> |
+| **Commit** | <short hash, branch, and "with uncommitted changes" if so> |
+| **Scope** | <full codebase, path or diff> |
+| **Stack** | <framework and installed versions> |
+| **Coverage** | <N of M files read in full; anything not read is listed under Coverage and limits> |
 
-## Top 10 actions
-1. [SEVERITY] Short action — path
-2. ...
+## Verdict
 
----
+<Two to four sentences: is it safe to ship, what is the biggest risk, what is in good shape.>
 
-## Bugs
+| CRITICAL | HIGH | MEDIUM | LOW |
+|---|---|---|---|
+| <n> | <n> | <n> | <n> |
 
-### CRITICAL
-#### B1. Title
-- **Where:** `path:line` (approx OK)
-- **Evidence:** …
-- **Impact:** …
-- **Fix:** …
+## Do these first
 
-### HIGH
-#### B2. …
+<Up to 10, by severity and then least effort.>
 
-### MEDIUM
-#### B3. …
+| # | Action | Finding | Effort |
+|---|---|---|---|
+| 1 | <action> | CR-1 | <S / M / L> |
+
+## Automated checks
+
+| Check | Result | Notes |
+|---|---|---|
+| <types, lint, tests, build, audit, unused code, cycles> | <Passed / Failed / Not run> | <key output or reason> |
+
+## Findings
+
+<Highest severity first. Use this block for CRITICAL, HIGH and MEDIUM.>
+
+### CR-1 · HIGH · <what is wrong, in one line>
+
+- **Where:** `path/file.ts:42` <and other locations with the same cause>
+- **Category:** <Security / Correctness / React / Next.js / Error handling / Accessibility / Performance / Types / Styling / Tests / Dependencies / Structure / Duplication / Docs>
+- **Confidence:** <Confirmed: how it was proved. Or Likely: what is assumed>
+- **Evidence:** <what the code does, with a short excerpt if it helps>
+- **Failure scenario:** <input or steps → wrong result>
+- **Fix:** <specific change; short code sample if it makes the fix clearer>
 
 ### LOW
-#### B4. …
 
----
+| ID | Where | Issue | Fix |
+|---|---|---|---|
+| CR-9 | `path:line` | <issue> | <fix> |
 
-## File structure
-| Issue | Current | Suggested | Severity |
-|-------|---------|-----------|----------|
-| … | `…` | `…` | MEDIUM |
+## Structure and reuse plan
 
-### Proposed moves / renames
-- `from` → `to` — reason
+<Only changes that solve a finding above or remove real duplication.>
 
----
+| Change | From | To | Why | Finding |
+|---|---|---|---|---|
+| <move / extract / merge / delete> | `<path>` | `<path>` | <benefit> | <ID> |
 
-## Dead code & duplication
-| Item | Location(s) | Action | Severity |
-|------|-------------|--------|----------|
-| Unused X | `…` | Delete | LOW |
-| Duplicated Y | `a`, `b` | Extract to `…` | MEDIUM |
+## Needs confirmation
 
----
+<Things the code alone cannot settle, written as questions.>
 
-## Reusable chunks plan
-| New module | Path | Pulls from | Benefit |
-|------------|------|------------|---------|
-| `Thing` | `src/components/…` | pages A, B | … |
+- <question> (`path:line`): <what changes depending on the answer>
 
----
+## Since the last review
 
-## Out of scope / assumptions
-- SEO is covered by a separate skill; do not include SEO findings here.
-- …
-```
+- **Fixed:** <ID, title, how it was verified>
+- **Still open:** <IDs>
+- **Withdrawn:** <ID and why it was wrong or no longer applies>
 
-Severity labels in the report must be exactly: `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`.
+<Or "First review.">
+
+## Done well
+
+<Up to five specific practices worth keeping, with paths.>
+
+## Coverage and limits
+
+- **Not read or only sampled:** <paths and reason>
+- **Could not be tested here:** <hosting, production env, third-party services>
+- SEO is covered separately by `seo-optimize`.
+````
