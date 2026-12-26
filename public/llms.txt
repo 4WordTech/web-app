@@ -1,12 +1,19 @@
 # 4wordtech
 
-> 4wordtech is a startup IT services studio helping clients with websites, web and mobile apps, cloud, AI, integrations, and ongoing support.
+> 4wordtech is a startup IT services studio that designs, builds and runs websites, web and mobile apps, cloud, AI and integrations for growing businesses.
 
 ## Site
 
 - Homepage: https://4wordtech.com/
 - Services: https://4wordtech.com/services
-- Work / examples: https://4wordtech.com/work
+  - Product development: https://4wordtech.com/services/product-development
+  - Backend and infrastructure: https://4wordtech.com/services/backend-infrastructure
+  - Data and analytics: https://4wordtech.com/services/data-analytics
+  - AI and automation: https://4wordtech.com/services/ai-automation
+  - Design and UX: https://4wordtech.com/services/design-ux
+  - Integrations: https://4wordtech.com/services/integrations
+  - Maintenance and support: https://4wordtech.com/services/maintenance-support
+- Work (concept projects, invented companies): https://4wordtech.com/work
 - Process: https://4wordtech.com/process
 - Pricing: https://4wordtech.com/pricing
 - About: https://4wordtech.com/about

@@ -1,27 +1,18 @@
 import Image from "next/image";
-import { cx } from "@/lib/utils";
 
-type LogoProps = {
-  className?: string;
-  title?: string;
-};
+const files = { ink: "logo-wordmark-ink", white: "logo-wordmark-white" };
 
-/**
- * Brand artwork only — never recreate the wordmark in type.
- * SVGs are cropped to letter bounds for readable header sizes.
- */
-export function Logo({ className, title = "4wordtech" }: LogoProps) {
+/** Approved brand artwork only. Never recreate the wordmark in type. */
+export function Logo({ className, variant = "ink" }: { className?: string; variant?: keyof typeof files }) {
   return (
-    <span className={cx("inline-flex items-center", className)}>
-      <Image
-        src="/brand/logo-wordmark.svg"
-        alt={title}
-        width={160}
-        height={44}
-        className="h-full w-auto"
-        priority
-        unoptimized
-      />
-    </span>
+    <Image
+      src={`/brand/${files[variant]}.svg`}
+      alt="4wordtech"
+      width={970}
+      height={270}
+      className={className}
+      unoptimized
+      loading="eager"
+    />
   );
 }

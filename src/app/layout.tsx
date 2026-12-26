@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Inter } from "next/font/google";
+import { DM_Mono, Host_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MotionRoot } from "@/components/MotionRoot";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/lib/content";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const host = Host_Grotesk({
+  variable: "--font-host",
   subsets: ["latin"],
 });
 
-const geist = Geist({
-  variable: "--font-geist",
+const mono = DM_Mono({
+  variable: "--font-dm-mono",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -71,25 +73,28 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#204C99",
+  themeColor: "#FCFBF8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geist.variable} h-full antialiased`}
+      className={`${host.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-bg font-sans text-ink">
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="btn btn-primary fixed top-2 left-2 z-[60] -translate-y-24 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        {/* min-h-svh + bg so short pages still fully cover the fixed footer until you scroll */}
-        <main className="relative z-10 min-h-svh flex-1 bg-bg">{children}</main>
-        {/* Transparent gap: last section scrolls up and the fixed full-screen footer is revealed */}
-        <div
-          className="pointer-events-none relative z-10 h-svh w-full"
-          aria-hidden
-        />
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
         <SiteFooter />
+        <MotionRoot />
       </body>
     </html>
   );

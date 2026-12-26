@@ -1,137 +1,268 @@
 "use client";
 
-import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { ease } from "@/lib/motion";
-import { site } from "@/lib/content";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Layer, layerOrder, stackHeights, type LayerKey } from "@/components/iso/Stack";
+import { Arrow, ButtonLink, Check, delay, Words } from "@/components/ui";
+import { layers, type Tone } from "@/lib/content";
+import { cx } from "@/lib/utils";
+
+const OPEN = stackHeights(layerOrder, 40);
+const SHUT = stackHeights(layerOrder, 1);
+const thick: Record<LayerKey, number> = { cloud: 38, data: 6, connections: 6, logic: 8, interface: 10 };
+const VIEW = { x: -206, y: -386, w: 412, h: 508 };
+
+/** Bottom to top, the order a product is built in. */
+const steps = [...layers].reverse();
+
+const examples: Record<LayerKey, { title: string; tone: Tone; rows: [string, string][] }> = {
+  cloud: { title: "Tonight’s release", tone: "sky", rows: [["Backup taken", "Done"], ["New version", "Live"], ["Downtime", "None"]] },
+  data: { title: "Monday report", tone: "sage", rows: [["Orders", "Matched"], ["Refunds", "Matched"], ["Stock count", "2 to check"]] },
+  connections: { title: "Payment received", tone: "amber", rows: [["Razorpay", "Paid"], ["CRM", "Updated"], ["WhatsApp", "Receipt sent"]] },
+  logic: { title: "Refund rule", tone: "sand", rows: [["Under ₹2,000", "Automatic"], ["Over ₹2,000", "Ask a manager"], ["Paid twice", "Blocked"]] },
+  interface: { title: "Checkout screen", tone: "iris", rows: [["Phone layout", "Approved"], ["Keyboard use", "Approved"], ["Empty basket", "In review"]] },
+};
+
+type View = "intro" | "joined" | LayerKey;
+const isLayer = (v: View): v is LayerKey => v !== "intro" && v !== "joined";
+/** How long the old copy takes to leave before the new copy arrives. */
+const LEAVE = 170;
 
 export function Hero() {
-  const reduce = useReducedMotion();
+  const [view, setView] = useState<View>("intro");
+  const [shown, setShown] = useState<View>("intro");
+  const [opened, setOpened] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [mark, setMark] = useState<{ y: string; w: number } | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const stageTop = useRef<number | null>(null);
+  const drawing = useRef<SVGSVGElement>(null);
+  const main = useRef<HTMLButtonElement>(null);
+  const names = useRef<Partial<Record<LayerKey, HTMLSpanElement | null>>>({});
+
+  // The stack builds closed, then opens once it is complete.
+  useEffect(() => {
+    const quick = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The build runs in CSS from first paint, so subtract whatever has already played.
+    const played = Number(drawing.current?.querySelector(".lay")?.getAnimations()[0]?.currentTime ?? 0);
+    const t = setTimeout(() => setOpened(true), quick ? 0 : Math.max(0, 1050 - played));
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (view === shown) return;
+    const t = setTimeout(() => setShown(view), LEAVE);
+    return () => clearTimeout(t);
+  }, [view, shown]);
+
+  // Swapping the copy can remove the button that was pressed. Hand focus to its replacement.
+  useEffect(() => {
+    if (touched && document.activeElement === document.body) main.current?.focus({ preventScroll: true });
+  }, [shown, touched]);
+
+  const active = isLayer(view) ? view : null;
+  const closed = view === "joined" || !opened;
+  const { z } = closed ? SHUT : OPEN;
+  const layerY = (key: LayerKey) => `${((-VIEW.y - OPEN.z[key] - thick[key]) / VIEW.h) * 100}%`;
+
+  // On phones the drawing sits under the copy, so a taller panel moves it. Glide there instead of jumping.
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const before = stageTop.current;
+    stageTop.current = el.offsetTop;
+    const by = before === null ? 0 : before - el.offsetTop;
+    if (!by || el.getBoundingClientRect().top < 120 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.animate([{ translate: `0 ${by}px` }, { translate: "0 0" }], { duration: 600, easing: "cubic-bezier(0.65,0,0.15,1)" });
+  }, [shown]);
+
+  const show = (next: View) => {
+    setTouched(true);
+    setOpened(true);
+    setView(next);
+    if (isLayer(next)) setMark({ y: layerY(next), w: names.current[next]?.offsetWidth ?? 90 });
+  };
+
+  const at = steps.findIndex((l) => l.key === shown);
+  const layer = steps[at];
+  const last = at === steps.length - 1;
+  const joined = shown === "joined";
+  const leaving = view !== shown;
+  const swapsKind = leaving && isLayer(view) !== isLayer(shown);
+  const out = "transition-opacity duration-150";
+  // On first load the copy waits for nothing; later swaps start as soon as the old copy has gone.
+  const part = (ms: number) => delay(0, ms);
 
   return (
-    <section className="relative z-10 isolate flex min-h-svh flex-col bg-bg">
-      <nav
-        className="absolute bottom-24 left-5 z-10 hidden flex-col gap-5 md:bottom-28 md:left-8 md:flex"
-        aria-label="Social"
-      >
-        <SocialLink href={site.socials.linkedin} label="LinkedIn">
-          <LinkedInIcon />
-        </SocialLink>
-        {site.whatsapp ? (
-          <SocialLink href={site.whatsapp} label="WhatsApp">
-            <WhatsAppIcon />
-          </SocialLink>
-        ) : null}
-      </nav>
+    <section className="pt-(--header)">
+      <div className="wrap grid items-center gap-x-8 gap-y-10 pt-8 pb-12 lg:min-h-[calc(100svh-var(--header)-106px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:py-6">
+        <div className="grid">
+          <div inert={!!layer} className={cx("self-center [grid-area:1/1]", out, layer && "invisible", leaving && "opacity-0")}>
+            <div key={layer ? "away" : shown}>
+              <h1 className="t-mega max-w-[11ch]">
+                <Words>{joined ? "Five layers. One product." : "Software, built layer by layer."}</Words>
+              </h1>
+              <p className="f t-lead mt-6 max-w-[42ch] text-mute" style={part(380)}>
+                {joined
+                  ? "That’s the whole stack, made and looked after by one team. Yours can start with a single layer."
+                  : "We design, build and run websites, apps, cloud and AI for businesses that need something live."}
+              </p>
+              <div className="f mt-8 flex flex-wrap gap-2.5" style={part(500)}>
+                <ButtonLink href="/contact" arrow>
+                  Start a brief
+                </ButtonLink>
+                <button ref={layer ? undefined : main} type="button" className="btn btn-line" onClick={() => show("cloud")}>
+                  {joined ? "Take it apart again" : "Take it apart"}
+                </button>
+              </div>
+            </div>
+          </div>
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pt-28 md:px-8">
-        <div className="flex flex-1 flex-col justify-center">
-          <h1 className="font-display text-[clamp(2.85rem,9.2vw,8rem)] font-light leading-[1.02] tracking-[-0.045em] text-ink">
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block"
-                initial={reduce ? false : { y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.95, delay: 0.12, ease }}
-              >
-                We provide IT
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block"
-                initial={reduce ? false : { y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.95, delay: 0.22, ease }}
-              >
-                services that ship.
-              </motion.span>
-            </span>
-          </h1>
+          <div className={cx("self-center [grid-area:1/1]", out, swapsKind && "opacity-0")}>
+            <div aria-live="polite">
+              {layer ? (
+                <div key={layer.key} className={cx(out, leaving && "opacity-0")}>
+                  <p className="fade label text-mute">
+                    Layer {at + 1} of {steps.length}
+                  </p>
+                  <h2 className="t-1 mt-3" style={part(40)}>
+                    <Words>{layer.name}</Words>
+                  </h2>
+                  <p className="f t-lead mt-3 max-w-[40ch] text-mute" style={part(120)}>
+                    {layer.line}.
+                  </p>
+                  <div className={cx("f mt-7 max-w-[400px] rounded-xl p-2", `tone-${examples[layer.key].tone}`)} style={part(220)}>
+                    <div className="rounded-lg bg-white p-5">
+                      <p className="f flex items-baseline justify-between gap-4 font-medium" style={part(340)}>
+                        {examples[layer.key].title} <span className="label font-normal text-mute">Example</span>
+                      </p>
+                      <dl className="mt-3">
+                        {examples[layer.key].rows.map(([k, v], i) => (
+                          <div key={k} className="f flex items-center justify-between gap-4 border-t py-2.5" style={part(430 + i * 110)}>
+                            <dt className="text-mute">{k}</dt>
+                            <dd className="fade" style={part(560 + i * 110)}>
+                              {v}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+            {layer ? (
+              <div className="f mt-6 flex flex-wrap gap-2.5" style={part(420)}>
+                <button ref={main} type="button" className="btn btn-primary" onClick={() => show(last ? "joined" : steps[at + 1].key)}>
+                  {last ? "Put it together" : `Next: ${steps[at + 1].name}`}
+                  {last ? <Check /> : <Arrow />}
+                </button>
+                <button type="button" className="btn btn-line" onClick={() => show("intro")}>
+                  Whole stack
+                </button>
+              </div>
+            ) : null}
+          </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-8 pb-8 pt-10 md:flex-row md:items-end md:justify-between md:pb-10">
-          <motion.a
-            href="#statement"
-            className="flex items-center gap-2 font-sans text-sm font-light tracking-tight text-ink/70 hover:text-ink"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.4, duration: 0.6 }}
-          >
-            scroll
-            <DownArrow />
-          </motion.a>
-
-          <motion.p
-            className="max-w-2xl font-sans text-xl font-light leading-relaxed tracking-[-0.01em] text-muted md:ml-auto md:text-2xl md:leading-9"
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.85, duration: 0.75, ease }}
-          >
-            From payments dashboards to care-ops platforms and marketplace
-            cores — we take each client project from brief to a live product.{" "}
-            <Link
-              href="/work"
-              className="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink"
+        <div ref={stage} className="lg:pr-[150px] xl:pr-[170px]">
+          <div className="relative mx-auto w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[min(560px,calc((100svh-230px)*0.81))]">
+            <svg
+              ref={drawing}
+              viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
+              className="block h-auto w-full overflow-visible"
+              role="img"
+              aria-label="Isometric drawing of a software product in five layers: cloud, data, connections, logic and interface."
             >
-              See example work
-            </Link>
-            .
-          </motion.p>
+              {layerOrder.map((key, i) => (
+                <g
+                  key={key}
+                  onClick={() => show(active === key ? "intro" : key)}
+                  className="group/s cursor-pointer transition-[transform,opacity] duration-[800ms,450ms] ease-[cubic-bezier(0.65,0,0.15,1)]"
+                  style={{
+                    transform: `translateY(${-z[key] - (closed ? 72 : 0)}px)`,
+                    opacity: active && active !== key ? 0.12 : 1,
+                  }}
+                >
+                  <g className="lay" style={{ "--i": i, "--e": "120ms" } as CSSProperties}>
+                    <g className="transition-transform duration-500 ease-out group-hover/s:-translate-y-[5px]">
+                      <Layer name={key} />
+                    </g>
+                  </g>
+                </g>
+              ))}
+            </svg>
+
+            <div role="group" aria-label="Look at one layer" className="mt-8 flex flex-wrap justify-center gap-1.5 lg:absolute lg:inset-y-0 lg:left-[calc(100%-8px)] lg:mt-0 lg:block">
+              <span aria-hidden className={cx("absolute inset-y-0 left-0 border-l border-dashed transition-opacity delay-300 duration-700 max-lg:hidden", !opened && "opacity-0")} />
+              {mark ? (
+                <span
+                  aria-hidden
+                  className={cx(
+                    "absolute left-5 h-[1.7rem] -translate-y-1/2 bg-iris transition-[top,width,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.15,1)] max-lg:hidden",
+                    !active && "opacity-0",
+                  )}
+                  style={{ top: mark.y, width: mark.w }}
+                >
+                  <span className="mark-in absolute inset-0 bg-iris" />
+                </span>
+              ) : null}
+              {layers.map((l, i) => {
+                const on = active === l.key;
+                return (
+                  <button
+                    key={l.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => show(on ? "intro" : l.key)}
+                    style={{ "--y": layerY(l.key), transitionDelay: touched ? undefined : `${450 + i * 80}ms` } as CSSProperties}
+                    className={cx(
+                      "group/l flex min-h-11 items-center transition-[opacity,background-color] duration-500 max-lg:rounded-sm max-lg:border max-lg:px-3 max-lg:aria-pressed:bg-iris lg:absolute lg:top-(--y) lg:-left-7 lg:-translate-y-1/2",
+                      !opened && "opacity-0",
+                    )}
+                  >
+                    <span aria-hidden className={cx("relative mr-2 h-px w-10 bg-[#d5cfc3] transition-opacity duration-300 max-lg:hidden", closed && "opacity-0")}>
+                      <span className={cx("absolute inset-0 origin-left bg-ink transition-transform duration-500 ease-out", on ? "scale-x-100" : "scale-x-0")} />
+                    </span>
+                    <span
+                      ref={(n) => {
+                        names.current[l.key] = n;
+                      }}
+                      className={cx("label px-2 py-1 whitespace-nowrap transition-colors duration-300", on ? "text-ink" : "text-mute group-hover/l:text-ink")}
+                    >
+                      {l.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
+
+      <Strip />
     </section>
   );
 }
 
-function SocialLink({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
+function Strip() {
+  const groups = [
+    { title: "Built for", items: ["Startups", "Growing businesses", "In-house teams"] },
+    { title: "Yours from day one", items: ["The code", "The accounts"] },
+  ];
   return (
-    <a
-      href={href}
-      aria-label={label}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex h-10 w-10 items-center justify-center text-ink transition-opacity hover:opacity-60"
-    >
-      {children}
-    </a>
-  );
-}
-
-function DownArrow() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden>
-      <path
-        d="M8 3v10M3.5 8.5 8 13l4.5-4.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  );
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-    </svg>
+    <div className="fade border-y" style={delay(700)}>
+      <div className="wrap grid sm:grid-cols-[3fr_2fr]">
+        {groups.map((g, i) => (
+          <div key={g.title} className={cx("py-5", i > 0 && "max-sm:border-t sm:border-l sm:pl-8")}>
+            <p className="label text-mute">{g.title}</p>
+            <ul style={delay(850 + i * 250)} className="stagger mt-2.5 flex flex-wrap gap-x-10 gap-y-1 font-medium">
+              {g.items.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

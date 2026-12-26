@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { posts, projects } from "@/lib/content";
+import { posts, projects, services } from "@/lib/content";
 import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,6 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((path) => ({
       url: `${SITE_URL}${path}`,
+      lastModified: new Date(),
+    })),
+    ...services.map((s) => ({
+      url: `${SITE_URL}/services/${s.slug}`,
       lastModified: new Date(),
     })),
     ...projects.map((p) => ({

@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter;color:#0B1220;background:#999}
+.s{position:relative;overflow:hidden;background:#fff}
+h1,h2,.d{font-family:Sora;letter-spacing:-.03em;font-weight:600}
+.m{color:#667085}.b{color:#0047AB}.row{display:flex;align-items:center;justify-content:space-between}
+/* payments */
+#pay{width:1600px;height:1000px;display:grid;grid-template-columns:250px 1fr;font-size:20px}
+#pay aside{background:#0B1220;color:#fff;padding:36px 28px}#pay aside p{padding:14px 16px;border-radius:8px;color:#a8b3c7}#pay aside p.on{background:#0047AB;color:#fff}
+#pay main{padding:40px 48px}
+.btn{background:#0047AB;color:#fff;padding:14px 24px;border-radius:8px;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:12px;height:320px}.bars i{flex:1;background:#d5deec;border-radius:4px 4px 0 0}.bars i.k{background:#0047AB}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:23px 0;border-top:1px solid #e4e9f1;font-weight:400}th{color:#667085;font-size:17px}
+.ok{background:#e3f3ea;color:#11603a;padding:5px 12px;border-radius:6px;font-size:17px;font-weight:500}.wt{background:#fdf0d5;color:#7a4b00}
+/* care */
+#care{width:1400px;height:1000px;padding:40px;background:#F1F5F9;font-size:21px}
+.lane{display:grid;grid-template-columns:200px repeat(6,1fr);border-top:1px solid #d8e0eb;height:146px;align-items:center;position:relative}
+.ap{position:absolute;top:16px;bottom:16px;border-radius:8px;padding:16px 18px;background:#fff;border:1px solid #d8e0eb;font-weight:600;line-height:1.35}.ap small{display:block;font-weight:400;font-size:17px;color:#667085}.ap.k{background:#0047AB;color:#fff;border:0}.ap.k small{color:#cfe0fb}.ap.n{background:#0B1220;color:#fff;border:0}.ap.n small{color:#a8b3c7}
+/* phones */
+.ph{width:900px;height:1950px;padding:120px 60px 60px;font-size:36px}
+.day{display:flex;gap:16px}.day div{flex:1;text-align:center;padding:26px 0;border-radius:20px;background:#F1F5F9;font-weight:600}.day div small{display:block;font-weight:400;color:#667085;font-size:28px}.day .on{background:#0B1220;color:#fff}.day .on small{color:#a8b3c7}
+.slot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.slot div{border:2px solid #dbe2ec;border-radius:18px;padding:28px 0;text-align:center;font-weight:500}.slot .on{border-color:#0047AB;color:#0047AB;background:#eaf1fc}.slot .off{color:#a9b3c2;text-decoration:line-through}
+.big{position:absolute;left:60px;right:60px;bottom:80px;background:#0047AB;color:#fff;border-radius:24px;padding:44px;text-align:center;font-weight:600;font-size:40px}
+#code{width:1600px;height:1000px;background:#0B1220;color:#dbe4f3;font:500 30px/1.62 "JetBrains Mono";padding:52px 60px;white-space:pre}#code b{color:#7fb0ff;font-weight:500}#code i{color:#8a97ad;font-style:normal}#code u{color:#fff;text-decoration:none}
+</style>
+<div class="s" id="pay"><aside><h2 style="font-size:30px;margin-bottom:44px">Payflow</h2><p>Overview</p><p class="on">Payouts</p><p>Vendors</p><p>Approvals</p><p>Ledger</p><p>Settings</p></aside>
+<main><div class="row"><h1 style="font-size:44px">Payouts</h1><span class="btn">New payout</span></div>
+<div style="display:grid;grid-template-columns:400px 1fr;gap:56px;margin:38px 0 34px"><div><p class="m">Settled this week</p><p class="d" style="font-size:62px;margin:10px 0 28px">₹18,42,600</p><p class="m">Waiting for approval</p><p class="d" style="font-size:36px;margin-top:8px">₹2,16,000</p><p class="b" style="margin-top:26px;font-weight:600">Review 4 payouts</p></div>
+<div><div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:63%"></i><i style="height:49%"></i><i style="height:71%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:80%"></i><i style="height:69%"></i><i class="k" style="height:96%"></i><i style="height:34%"></i></div><div class="row m" style="font-size:17px;margin-top:10px"><span>6 Nov</span><span>Today</span></div></div></div>
+<table><tr><th>Vendor</th><th>Reference</th><th>Method</th><th>Amount</th><th>Status</th></tr>
+<tr><td><b>Northline Freight</b></td><td class="m">PO-2281</td><td>NEFT</td><td>₹3,40,000</td><td><span class="ok">Settled</span></td></tr>
+<tr><td><b>Asha Textiles</b></td><td class="m">PO-2280</td><td>UPI</td><td>₹48,500</td><td><span class="ok">Settled</span></td></tr>
+<tr><td><b>Kiln &amp; Co</b></td><td class="m">PO-2279</td><td>RTGS</td><td>₹1,12,000</td><td><span class="ok wt">Needs approval</span></td></tr>
+<tr><td><b>Meridian Print</b></td><td class="m">PO-2278</td><td>NEFT</td><td>₹76,250</td><td><span class="ok">Settled</span></td></tr></table></main></div>
+<div class="s" id="care"><div class="row"><div><h1 style="font-size:48px">Tuesday’s follow-ups</h1><p class="m" style="margin-top:8px">14 patients, 3 clinicians, 2 reminders waiting</p></div><span class="btn" style="font-size:22px">Add follow-up</span></div>
+<div style="background:#fff;border-radius:14px;margin-top:34px;padding:0 30px 10px"><div class="lane m" style="height:74px;border:0"><span>Clinician</span><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span></div>
+<div class="lane"><b>Dr Menon</b><div class="ap k" style="left:200px;width:260px">Ravi S.<small>Post-op check</small></div><div class="ap" style="left:560px;width:300px">Leela P.<small>Reminder sent 8:40</small></div></div>
+<div class="lane"><b>Dr Iyer</b><div class="ap" style="left:380px;width:250px">Omar K.<small>Blood results</small></div><div class="ap n" style="left:740px;width:330px">Team handover<small>All clinicians</small></div></div>
+<div class="lane"><b>Nurse Das</b><div class="ap" style="left:200px;width:200px">Tara N.<small>Dressing</small></div><div class="ap k" style="left:560px;width:340px">Vikram J.<small>Confirmed on WhatsApp</small></div></div></div>
+<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:24px"><div style="background:#0B1220;color:#fff;border-radius:14px;padding:30px"><p style="color:#a8b3c7">Next reminder</p><p class="d" style="font-size:32px;line-height:1.3;margin-top:12px">“Hi Leela, Dr Menon will see you at 11. Reply 1 to confirm.”</p></div><div style="background:#fff;border-radius:14px;padding:30px"><p class="m">Confirmed today</p><p class="d" style="font-size:72px">11 <span class="m" style="font-size:34px">of 14</span></p></div></div></div>
+<div class="s ph" id="book"><div class="row"><span class="b" style="font-weight:600">Back</span><span class="m">Step 2 of 3</span></div><h1 style="font-size:84px;line-height:1.06;margin:56px 0 20px">Pick a time at Foundry Hall</h1><p class="m" style="margin-bottom:84px">Workshop bench, up to 4 people</p>
+<div class="day"><div><small>Mon</small>14</div><div class="on"><small>Tue</small>15</div><div><small>Wed</small>16</div><div><small>Thu</small>17</div><div><small>Fri</small>18</div></div>
+<div class="slot" style="margin:60px 0 90px"><div>9:00</div><div class="off">10:00</div><div>11:00</div><div class="off">12:00</div><div class="on">14:00</div><div>15:00</div><div>16:00</div><div>17:00</div><div class="off">18:00</div></div>
+<div style="border-top:2px solid #e4e9f1;padding-top:44px"><div class="row" style="margin-bottom:26px"><span class="m">2 hours, bench 4</span><span>₹1,800</span></div><div class="row" style="margin-bottom:26px"><span class="m">Tool deposit</span><span>₹500</span></div><div class="row d" style="font-size:56px;margin:44px 0"><span>Total</span><span>₹2,300</span></div></div><div class="big">Pay and book</div></div>
+<div class="s ph" id="done" style="background:#0047AB;color:#fff"><div class="row"><span style="font-weight:600">Stackly</span><span style="color:#cfe0fb">Tue 15</span></div><h1 style="font-size:124px;line-height:1.02;margin:150px 0 40px">Booked.<br>See you at&nbsp;2.</h1><p style="color:#cfe0fb;font-size:40px;line-height:1.5">Bench 4 is yours for two hours. We’ve told Foundry Hall you’re coming.</p><div style="position:absolute;left:60px;right:60px;bottom:70px;background:#fff;color:#0B1220;border-radius:32px;padding:50px"><div class="row"><span class="m">Paid with UPI</span><b>₹2,300</b></div><div class="row" style="margin-top:32px"><span class="m">Door code</span><b class="d" style="font-size:64px">4821</b></div><div style="background:#0B1220;color:#fff;border-radius:22px;padding:38px;text-align:center;margin-top:44px;font-weight:600">Get directions</div></div></div>
+<div class="s" id="code"><b>export async function</b> <u>releasePayout</u>(id: PayoutId) {
+  <b>const</b> payout = <b>await</b> db.payouts.<u>lock</u>(id);
+
+  <b>if</b> (payout.status !== "approved") {
+    <b>throw new</b> <u>NotApproved</u>(payout);
+  }
+
+  <i>// one key per payout, so a retry never pays twice</i>
+  <b>const</b> receipt = <b>await</b> bank.<u>transfer</u>({
+    to: payout.vendor.account,
+    amount: payout.amount,
+    idempotencyKey: payout.id,
+  });
+
+  <b>await</b> ledger.<u>record</u>(payout, receipt);
+  <b>return</b> receipt;
+}</div>
